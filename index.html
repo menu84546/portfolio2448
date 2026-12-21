@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>إنجاز | ENJAZ Real Estate</title>
+
+  <meta name="theme-color" content="#0b1320" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="إنجاز | ENJAZ" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-primary: #f7f6f2;
+      --bg-secondary: #efede6;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(197, 160, 89, 0.25);
+      --text-main: #1c2220;
+      --text-muted: #5a635e;
+      --accent-gold: #c5a059;
+      --accent-gold-hover: #b08d47;
+      --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+      --hero-overlay: linear-gradient(to top, rgba(9, 15, 26, 0.92) 0%, rgba(9, 15, 26, 0.38) 55%, rgba(9, 15, 26, 0.72) 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b111a;
+      --bg-secondary: #121a26;
+      --glass-bg: rgba(18, 26, 38, 0.72);
+      --glass-border: rgba(212, 175, 55, 0.22);
+      --text-main: #f4f3ef;
+      --text-muted: #a3aba6;
+      --accent-gold: #d4af37;
+      --accent-gold-hover: #e5c354;
+      --card-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 10px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(11, 17, 26, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-gold);
+    }
+
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-size: 1.2rem; font-weight: 800; color: var(--accent-gold); line-height: 1.1; }
+    .brand-sub { font-size: 0.66rem; letter-spacing: 2px; color: #d1d5db; text-transform: uppercase; }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover { background: var(--accent-gold); color: #0b111a; }
+
+    .header-contact-wrap { position: relative; }
+    .header-contact-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 220px;
+      background: rgba(11, 17, 26, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 8px;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--card-shadow);
+      z-index: 1200;
+    }
+    .header-contact-menu.open { display: flex; }
+    .header-contact-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    .header-contact-link.wa {
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+    }
+    .header-contact-link.call {
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.45);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 110px 6% 55px;
+      background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1920&q=85');
+      background-size: cover;
+      background-position: center;
+      color: #ffffff;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      color: #e5e7eb;
+      margin-bottom: 24px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn-primary {
+      background: var(--accent-gold);
+      color: #0b111a;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { background: var(--accent-gold-hover); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.96rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-categories {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 22px;
+    }
+
+    .hero-cat-pill {
+      background: rgba(18, 26, 38, 0.68);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .hero-cat-pill:hover {
+      border-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.2);
+      transform: translateY(-2px);
+    }
+
+    section { padding: 70px 6%; }
+
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 40px; }
+    .section-header h2 { font-size: clamp(1.65rem, 3vw, 2.3rem); font-weight: 800; margin-bottom: 8px; }
+    .section-header p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .search-wrapper { margin-top: -32px; position: relative; z-index: 10; padding: 0 6%; }
+    .search-box {
+      border-radius: 20px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      align-items: end;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; color: var(--text-muted); }
+    .form-group select,
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-primary);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cat-card { position: relative; height: 265px; border-radius: 18px; overflow: hidden; cursor: pointer; border: 1px solid var(--glass-border); }
+    .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .cat-card:hover img { transform: scale(1.08); }
+    .cat-card:hover { border-color: var(--accent-gold); transform: translateY(-4px); }
+    .cat-count-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(11, 17, 26, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,17,26,0.94) 15%, rgba(11,17,26,0.18) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      color: #fff;
+    }
+    .cat-overlay h3 { font-size: 1.32rem; font-weight: 800; color: var(--accent-gold); }
+    .cat-overlay span { font-size: 0.82rem; color: #e5e7eb; margin-bottom: 10px; }
+    .cat-browse-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.18);
+      border: 1px solid var(--accent-gold);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      width: fit-content;
+    }
+    .cat-card:hover .cat-browse-cta {
+      background: var(--accent-gold);
+      color: #0b111a;
+    }
+
+    .category-page-view {
+      position: fixed;
+      inset: 0;
+      z-index: 1600;
+      background: var(--bg-primary);
+      overflow-y: auto;
+      display: none;
+      padding: 24px 6% 70px;
+    }
+    .category-page-view.open { display: block; }
+    .category-page-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .btn-back-page {
+      background: var(--accent-gold);
+      color: #0b111a;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-back-page:hover { background: var(--accent-gold-hover); }
+
+    .properties-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+    .prop-card { border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; content-visibility: auto; contain-intrinsic-size: 320px; }
+    .prop-card:hover { transform: translateY(-5px); border-color: var(--accent-gold); }
+
+    .prop-img-wrap { position: relative; height: 205px; overflow: hidden; cursor: pointer; }
+    .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .prop-badges { position: absolute; top: 10px; right: 10px; left: 10px; display: flex; justify-content: space-between; gap: 4px; pointer-events: none; }
+    .badge { padding: 4px 10px; border-radius: 8px; font-size: 0.73rem; font-weight: 800; backdrop-filter: blur(8px); }
+    .badge-purpose { background: var(--accent-gold); color: #0b111a; }
+    .badge-type { background: rgba(11, 17, 26, 0.78); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+    .prop-body { padding: 15px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .prop-title { font-size: 1.08rem; font-weight: 800; margin-bottom: 4px; line-height: 1.35; }
+    .prop-loc { color: var(--text-muted); font-size: 0.82rem; margin-bottom: 10px; }
+    .prop-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 0;
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .prop-price { font-size: 1.08rem; font-weight: 800; color: var(--accent-gold); margin-bottom: 10px; display: block; }
+
+    .prop-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-card-details {
+      background: var(--accent-gold);
+      color: #0b111a;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-card-wa {
+      background: rgba(37, 211, 102, 0.14);
+      color: #25D366;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .btn-card-wa:hover { background: #25D366; color: #0b111a; }
+
+    .about-box { border-radius: 24px; padding: 40px 6%; text-align: center; max-width: 900px; margin: 0 auto; }
+    .contact-container { max-width: 650px; margin: 0 auto; border-radius: 24px; padding: 30px; }
+
+    .btn-whatsapp-submit {
+      background: #25D366;
+      color: #08120c;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    footer { background: #080d14; color: #d1d5db; padding: 42px 6% 24px; border-top: 1px solid rgba(212, 175, 55, 0.2); }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-links a { color: #9ca3af; text-decoration: none; font-size: 0.9rem; }
+    .footer-links a:hover { color: var(--accent-gold); }
+    .copyright { text-align: center; padding-top: 18px; font-size: 0.84rem; color: #6b7280; }
+
+    .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px; }
+    .modal.open { display: flex; }
+    .modal-card { max-width: 680px; width: 100%; border-radius: 22px; overflow: hidden; background: var(--bg-secondary); border: 1px solid var(--accent-gold); position: relative; max-height: 92vh; overflow-y: auto; }
+    .modal-card.gallery-only { max-width: 880px; background: #070c13; padding: 18px; }
+    .modal-close { position: absolute; top: 14px; left: 14px; background: rgba(0,0,0,0.72); color: #fff; border: 1px solid rgba(255,255,255,0.2); width: 38px; height: 38px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; z-index: 5; }
+
+    .pwa-banner { position: fixed; bottom: 16px; right: 16px; left: 16px; max-width: 460px; margin: 0 auto; z-index: 1500; border-radius: 16px; padding: 12px 16px; display: none; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--accent-gold); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1024px) {
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .search-box { grid-template-columns: 1fr; padding: 18px; }
+      .hero { padding: 95px 4% 45px; }
+      .hero-categories { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .cat-card { height: 220px; }
+
+      .properties-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .prop-img-wrap { height: 138px; }
+      .prop-body { padding: 10px; }
+      .prop-title { font-size: 0.9rem; }
+      .prop-loc { font-size: 0.74rem; margin-bottom: 6px; }
+      .prop-specs { font-size: 0.7rem; gap: 6px; padding: 6px 0; margin-bottom: 8px; }
+      .prop-price { font-size: 0.9rem; margin-bottom: 8px; }
+      .prop-actions { grid-template-columns: 1fr; gap: 6px; }
+      .btn-card-details, .btn-card-wa { padding: 7px 6px; font-size: 0.75rem; }
+      .badge { padding: 3px 7px; font-size: 0.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#home" class="brand">
+      <img src="logo.jpg" alt="شعار إنجاز" onerror="this.src='https://placehold.co/100x100/0b1320/d4af37?text=ENJAZ'">
+      <div class="brand-text">
+        <span class="brand-title" data-i18n="brandName">إنجاز</span>
+        <span class="brand-sub">ENJAZ</span>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <div class="header-contact-wrap">
+        <button type="button" class="icon-btn" onclick="toggleHeaderContactMenu()">📞 تواصل معنا</button>
+        <div class="header-contact-menu" id="headerContactMenu">
+          <a href="https://wa.me/963997595937" target="_blank" class="header-contact-link wa">💬 واتساب (0997595937)</a>
+          <a href="tel:+963997595937" class="header-contact-link call">📞 اتصال (0997595937)</a>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=33.5625,36.1975" target="_blank" rel="noopener" class="icon-btn">📍 الموقع GPS</a>
+      <button class="icon-btn" onclick="toggleLang()" id="langBtn">EN</button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-badge" data-i18n="heroBadge">إنجاز • ENJAZ REAL ESTATE</span>
+        <h1 data-i18n="heroTitle">عقارك المناسب يبدأ من هنا</h1>
+        <p data-i18n="heroDesc">اكتشف أفضل الفرص العقارية للبيع والإيجار مع إنجاز — محاضر وعقارات مميزة بواجهة عصرية وسهلة.</p>
+        <div class="hero-actions">
+          <a href="#properties" class="btn-primary" data-i18n="btnExplore">استكشف الموقع ←</a>
+          <a href="#contact" class="btn-outline" data-i18n="btnListProp">اعرض عقارك</a>
+        </div>
+      </div>
+
+      <div class="hero-categories">
+        <div class="hero-cat-pill" onclick="openCategoryPage('purpose', 'بيع')">
+          <span data-i18n="catSale">بيع</span>
+          <span>→</span>
+        </div>
+        <div class="hero-cat-pill" onclick="openCategoryPage('purpose', 'إيجار')">
+          <span data-i18n="catRent">إيجار</span>
+          <span>→</span>
+        </div>
+        <div class="hero-cat-pill" onclick="openCategoryPage('type', 'محاضر')">
+          <span data-i18n="catPlots">محاضر</span>
+          <span>→</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-wrapper">
+      <div class="search-box glass">
+        <div class="form-group">
+          <label data-i18n="lblType">نوع العقار</label>
+          <select id="searchType">
+            <option value="all" data-i18n="optAllTypes">الكل</option>
+            <option value="بيع" data-i18n="catSale">بيع</option>
+            <option value="إيجار" data-i18n="catRent">إيجار</option>
+            <option value="محاضر" data-i18n="catPlots">محاضر</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="applySearch()" data-i18n="btnSearch">بحث الآن</button>
+      </div>
+    </div>
+
+    <section id="categories" class="reveal">
+      <div class="section-header">
+        <h2 data-i18n="secCatTitle">أقسام العقارات</h2>
+        <p data-i18n="secCatSub">اضغط على أي كرت لتصفح بطاقات البيوت والعروض المتوفرة بداخله</p>
+      </div>
+      <div class="categories-grid">
+        <div class="cat-card" id="card-sale" onclick="openCategoryPage('purpose', 'بيع')">
+          <span class="cat-count-badge" id="count-sale">0 بطاقة</span>
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="بيع">
+          <div class="cat-overlay">
+            <h3 data-i18n="catSale">بيع</h3>
+            <span data-i18n="descSale">عروض التملك والبيع المباشر</span>
+            <div class="cat-browse-cta" data-i18n="browseCardsCta">تصفح البطاقات ←</div>
+          </div>
+        </div>
+        <div class="cat-card" id="card-rent" onclick="openCategoryPage('purpose', 'إيجار')">
+          <span class="cat-count-badge" id="count-rent">0 بطاقة</span>
+          <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="إيجار">
+          <div class="cat-overlay">
+            <h3 data-i18n="catRent">إيجار</h3>
+            <span data-i18n="descRent">خيارات إيجار شهرية ومميزة</span>
+            <div class="cat-browse-cta" data-i18n="browseCardsCta">تصفح البطاقات ←</div>
+          </div>
+        </div>
+        <div class="cat-card" id="card-plots" onclick="openCategoryPage('type', 'محاضر')">
+          <span class="cat-count-badge" id="count-plots">0 بطاقة</span>
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="محاضر">
+          <div class="cat-overlay">
+            <h3 data-i18n="catPlots">محاضر</h3>
+            <span data-i18n="descPlots">محاضر جاهزة للاستثمار والبناء</span>
+            <div class="cat-browse-cta" data-i18n="browseCardsCta">تصفح البطاقات ←</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="category-page-view" id="categoryPageView">
+      <div class="category-page-topbar glass">
+        <div>
+          <h2 id="catPageTitle" style="font-size:1.35rem; font-weight:800; color:var(--accent-gold);"></h2>
+          <p id="catPageSub" style="font-size:0.85rem; color:var(--text-muted);"></p>
+        </div>
+        <button type="button" class="btn-back-page" onclick="closeCategoryPage()">
+          <span>→</span>
+          <span data-i18n="btnBack">رجوع</span>
+        </button>
+      </div>
+      <div class="properties-grid" id="categoryPageGrid"></div>
+    </div>
+
+    <section id="properties" class="reveal">
+      <div class="section-header">
+        <h2 data-i18n="secPropTitle">العقارات المتاحة</h2>
+        <p data-i18n="secPropSub">تصفح العروض المضافة من لوحة الإدارة</p>
+      </div>
+
+      <div class="properties-grid" id="propertiesGrid">
+        <p style="text-align:center; grid-column:1/-1; color:var(--text-muted); padding:25px 0;" data-i18n="loading">جاري تحميل العقارات...</p>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="about-box glass">
+        <h2 style="color: var(--accent-gold); margin-bottom: 12px;" data-i18n="aboutTitle">إنجاز.. رؤيتك لعقار أفضل</h2>
+        <p style="color: var(--text-muted); font-size: 1.05rem;" data-i18n="aboutDesc">
+          منصة إنجاز العقارية لتسهيل عرض وطلب العقارات للبيع والإيجار، والمحاضر، بتجربة سريعة ومباشرة عبر واتساب.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="section-header">
+        <h2 data-i18n="btnListProp">اعرض عقارك</h2>
+        <p data-i18n="contactSub">أدخل بياناتك وتفاصيل العقار وسيتم إرسالها مباشرة إلى واتساب إنجاز</p>
+      </div>
+      <form class="contact-container glass" onsubmit="submitToWhatsApp(event)">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label data-i18n="lblName">الاسم الكامل</label>
+          <input type="text" id="cName" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label data-i18n="lblPhone">رقم الهاتف</label>
+          <input type="tel" id="cPhone" required>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+          <div class="form-group">
+            <label data-i18n="lblPurpose">نوع العملية</label>
+            <select id="cPurpose">
+              <option value="بيع" data-i18n="catSale">بيع</option>
+              <option value="إيجار" data-i18n="catRent">إيجار</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lblType">نوع العقار</label>
+            <select id="cType">
+              <option value="بيع" data-i18n="catSale">بيع</option>
+              <option value="إيجار" data-i18n="catRent">إيجار</option>
+              <option value="محاضر" data-i18n="catPlots">محاضر</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 16px;">
+          <label data-i18n="lblMsg">تفاصيل العقار / المنطقة / السعر</label>
+          <textarea id="cMsg" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-whatsapp-submit" data-i18n="btnSendWa">💬 إرسال عبر واتساب</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="brand">
+        <img src="logo.jpg" alt="إنجاز" onerror="this.src='https://placehold.co/100x100/0b1320/d4af37?text=ENJAZ'">
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandName">إنجاز</span>
+          <span class="brand-sub">ENJAZ REAL ESTATE</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-i18n="navHome">الرئيسية</a>
+        <a href="#properties" onclick="openCategoryPage('purpose', 'بيع')" data-i18n="catSale">بيع</a>
+        <a href="#properties" onclick="openCategoryPage('purpose', 'إيجار')" data-i18n="catRent">إيجار</a>
+        <a href="#properties" onclick="openCategoryPage('type', 'محاضر')" data-i18n="catPlots">محاضر</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=33.5625,36.1975" target="_blank" rel="noopener">الموقع GPS</a>
+        <a href="#contact" data-i18n="btnListProp">اعرض عقارك</a>
+      </div>
+    </div>
+    <div class="copyright">©️ 2026 إنجاز | ENJAZ REAL ESTATE. جميع الحقوق محفوظة.</div>
+  </footer>
+
+  <div class="modal" id="propModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card" id="modalCardBox">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div style="position:relative; background:#070c13;">
+        <img id="mImg" src="" alt="" style="width:100%; max-height:70vh; object-fit:contain; display:block; margin:0 auto;">
+        <button type="button" id="mPrevBtn" onclick="stepModalImage(-1)" style="display:none; position:absolute; top:50%; right:12px; transform:translateY(-50%); background:rgba(11,17,26,0.82); color:#fff; border:1px solid var(--accent-gold); width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.05rem; font-weight:800;">❯</button>
+        <button type="button" id="mNextBtn" onclick="stepModalImage(1)" style="display:none; position:absolute; top:50%; left:12px; transform:translateY(-50%); background:rgba(11,17,26,0.82); color:#fff; border:1px solid var(--accent-gold); width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1.05rem; font-weight:800;">❮</button>
+        <span id="mImgCounter" style="display:none; position:absolute; bottom:10px; left:12px; background:rgba(11,17,26,0.85); color:var(--accent-gold); padding:3px 10px; border-radius:8px; font-size:0.78rem; font-weight:800;"></span>
+      </div>
+      <div id="mThumbs" style="display:flex; gap:8px; padding:12px 24px 0; flex-wrap:wrap; justify-content:center;"></div>
+      <div id="mDetailsBody" style="padding: 18px 24px 24px;">
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <span class="badge badge-purpose" id="mPurpose"></span>
+          <span class="badge badge-type" id="mType"></span>
+        </div>
+        <h3 id="mTitle" style="font-size:1.4rem; margin-bottom:6px;"></h3>
+        <p id="mLoc" style="color:var(--text-muted); margin-bottom:12px;"></p>
+        <div style="display:flex; gap:16px; margin-bottom:14px; font-weight:700;">
+          <span id="mArea"></span>
+          <span id="mRooms"></span>
+        </div>
+        <p id="mDesc" style="color:var(--text-muted); margin-bottom:18px; font-size:0.94rem; white-space:pre-line;"></p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:center; border-top:1px solid var(--glass-border); padding-top:14px;">
+          <span id="mPrice" style="font-size:1.25rem; font-weight:800; color:var(--accent-gold);"></span>
+          <a id="mWaBtn" href="#" target="_blank" class="btn-whatsapp-submit" style="width:auto; padding:10px 20px;" data-i18n="btnWaInquire">💬 تواصل واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pwa-banner glass" id="pwaBanner">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <img src="logo.jpg" style="width:38px; height:38px; border-radius:10px;" onerror="this.style.display='none'">
+      <div>
+        <strong style="display:block; font-size:0.88rem;" data-i18n="appTitle">تطبيق إنجاز</strong>
+        <small style="color:var(--text-muted); font-size:0.75rem;" id="pwaHint">أضف الموقع للشاشة الرئيسية كتطبيق</small>
+      </div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button class="btn-primary" style="padding:7px 13px; font-size:0.8rem;" onclick="handleAppInstall()" data-i18n="installBtn">تثبيت</button>
+      <button class="icon-btn" onclick="document.getElementById('pwaBanner').style.display='none'">✕</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, onSnapshot, addDoc, doc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const WHATSAPP_NUMBER = "963997595937";
+    const PHONE_NUMBER = "+963997595937";
+    const CACHE_KEY = "enjaz_props_cache_v1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDM0KXknr6kWS9SnCByXiL_o_7yraIbyDs",
+      authDomain: "akaryy.firebaseapp.com",
+      projectId: "akaryy",
+      storageBucket: "akaryy.firebasestorage.app",
+      messagingSenderId: "196014437536",
+      appId: "1:196014437536:web:d3c436818d6a8e27bb85c5",
+      measurementId: "G-HH55ZPLJKC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.formatRentPrice = function(item) {
+      const rawPrice = (item.price || "").trim();
+      const isRent = item.purpose === "إيجار";
+      if (!isRent) return rawPrice || "مراجعة";
+      if (!rawPrice) return "شهري";
+      if (rawPrice.includes("شهري")) return rawPrice;
+      return `${rawPrice} • شهري`;
+    };
+
+    window.buildPropertyWaUrl = function(item) {
+      const displayPrice = window.formatRentPrice(item);
+      const text = `مرحباً إنجاز العقارية، أرغب بالاستفسار عن هذا العقار:\n• العقار: ${item.title}\n• النوع: ${item.type} (${item.purpose})\n• المنطقة: ${item.location}\n• السعر: ${displayPrice}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    };
+
+    async function trackVisitor() {
+      try {
+        if (!sessionStorage.getItem('enjaz_counted_v23')) {
+          sessionStorage.setItem('enjaz_counted_v23', 'true');
+          await setDoc(doc(db, "settings", "stats"), { visitors: increment(1) }, { merge: true });
+        }
+      } catch (e) {}
+    }
+    trackVisitor();
+
+    let allProperties = [];
+    let activeCategoryPage = null;
+    let hasLoadedFirestore = false;
+
+    function normalizeSnapshotDocs(docs) {
+      const items = [];
+      docs.forEach((docSnap) => {
+        const data = typeof docSnap.data === "function" ? docSnap.data() : docSnap;
+        if (!data || data.type === "ورشات" || data.isWorkshop) return;
+        const imgs = Array.isArray(data.images) && data.images.length
+          ? data.images
+          : (data.image ? [data.image] : ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80']);
+        items.push({ id: docSnap.id || data.id, ...data, images: imgs, image: imgs[0] });
+      });
+      return items;
+    }
+
+    function updateCategoryCardCounts() {
+      const lang = document.documentElement.lang;
+      const saleCount = allProperties.filter(p => p.purpose === "بيع").length;
+      const rentCount = allProperties.filter(p => p.purpose === "إيجار").length;
+      const plotsCount = allProperties.filter(p => p.type === "محاضر").length;
+
+      const formatCount = (n) => (lang === 'en' ? `${n} Listings` : `${n} بطاقة متاحة`);
+      document.getElementById("count-sale").textContent = formatCount(saleCount);
+      document.getElementById("count-rent").textContent = formatCount(rentCount);
+      document.getElementById("count-plots").textContent = formatCount(plotsCount);
+    }
+
+    function buildCardsHtml(list) {
+      const lang = document.documentElement.lang;
+      if (!list.length) {
+        const msg = !hasLoadedFirestore
+          ? (lang === 'ar' ? 'جاري تحميل العقارات...' : 'Loading listings...')
+          : (lang === 'ar' ? 'لا توجد عقارات مضافة حالياً.' : 'No properties listed yet.');
+        return `<p style="text-align:center; grid-column:1/-1; color:var(--text-muted); padding:25px 0;">${msg}</p>`;
+      }
+
+      const chunks = new Array(list.length);
+      for (let i = 0; i < list.length; i++) {
+        const item = list[i];
+        const waLink = window.buildPropertyWaUrl(item);
+        const safeItem = JSON.stringify(item).replace(/'/g, "&#39;");
+        const cardPrice = window.formatRentPrice(item);
+        const isPriority = i < 4;
+
+        chunks[i] = `
+          <div class="prop-card glass">
+            <div class="prop-img-wrap" onclick='openPhotoGallery(${safeItem}, 0)'>
+              <img src="${item.image}" alt="${item.title}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async">
+              <div class="prop-badges">
+                <span class="badge badge-purpose">${item.purpose || 'بيع'}</span>
+                <span class="badge badge-type">${item.type || 'محاضر'}</span>
+              </div>
+            </div>
+            <div class="prop-body">
+              <div>
+                <h3 class="prop-title">${item.title}</h3>
+                <div class="prop-loc">📍 ${item.location || ''}</div>
+                <div class="prop-specs">
+                  <span>📐 ${item.area || ''}</span>
+                  ${item.rooms && Number(item.rooms) > 0 ? `<span>🛏️ ${item.rooms}</span>` : ''}
+                </div>
+              </div>
+              <div>
+                <span class="prop-price">${cardPrice}</span>
+                <div class="prop-actions">
+                  <button class="btn-card-details" onclick='openDetails(${safeItem})'>
+                    ${lang === 'ar' ? 'التفاصيل' : 'Details'}
+                  </button>
+                  <a href="${waLink}" target="_blank" class="btn-card-wa">
+                    💬 ${lang === 'ar' ? 'واتساب' : 'WhatsApp'}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return chunks.join("");
+    }
+
+    window.renderProperties = function(list) {
+      document.getElementById("propertiesGrid").innerHTML = buildCardsHtml(list);
+    };
+
+    function applyPropertiesUpdate(liveItems) {
+      hasLoadedFirestore = true;
+      allProperties = liveItems;
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(liveItems)); } catch (e) {}
+      updateCategoryCardCounts();
+      renderProperties(allProperties);
+      if (activeCategoryPage) {
+        renderCategoryPageContent(activeCategoryPage.field, activeCategoryPage.value);
+      }
+    }
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+      if (Array.isArray(cached) && cached.length) {
+        allProperties = cached;
+        hasLoadedFirestore = true;
+        updateCategoryCardCounts();
+        renderProperties(allProperties);
+      }
+    } catch (e) {}
+
+    const propsCol = collection(db, "properties");
+
+    getDocs(propsCol).then((snap) => {
+      applyPropertiesUpdate(normalizeSnapshotDocs(snap.docs));
+    }).catch(() => {});
+
+    onSnapshot(propsCol, (snapshot) => {
+      applyPropertiesUpdate(normalizeSnapshotDocs(snapshot.docs));
+    }, () => {
+      hasLoadedFirestore = true;
+      if (!allProperties.length) renderProperties([]);
+    });
+
+    function renderCategoryPageContent(field, value) {
+      const lang = document.documentElement.lang;
+      const filtered = allProperties.filter(p => p[field] === value);
+      document.getElementById("catPageTitle").textContent = value;
+      document.getElementById("catPageSub").textContent = lang === 'ar'
+        ? `قسم ${value} • ${filtered.length} بطاقة متاحة`
+        : `${value} Section • ${filtered.length} cards available`;
+      document.getElementById("categoryPageGrid").innerHTML = buildCardsHtml(filtered);
+    }
+
+    window.openCategoryPage = function(field, value) {
+      activeCategoryPage = { field, value };
+      renderCategoryPageContent(field, value);
+      const pageEl = document.getElementById("categoryPageView");
+      pageEl.classList.add("open");
+      pageEl.scrollTop = 0;
+    };
+
+    window.closeCategoryPage = function() {
+      activeCategoryPage = null;
+      document.getElementById("categoryPageView").classList.remove("open");
+    };
+
+    window.applySearch = function() {
+      const type = document.getElementById("searchType").value;
+      const filtered = allProperties.filter(p => type === "all" || p.type === type || p.purpose === type);
+      renderProperties(filtered);
+      document.getElementById("properties").scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.submitToWhatsApp = async function(e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const purpose = document.getElementById("cPurpose").value;
+      const type = document.getElementById("cType").value;
+      const details = document.getElementById("cMsg").value.trim();
+      const waMessage = `مرحباً إنجاز (${PHONE_NUMBER})، أرغب بعرض عقار:\n• الاسم: ${name}\n• الهاتف: ${phone}\n• العملية: ${purpose}\n• النوع: ${type}\n• التفاصيل: ${details}`;
+      try {
+        await addDoc(collection(db, "messages"), { name, phone, message: `[${purpose} - ${type}] ${details}`, createdAt: serverTimestamp() });
+      } catch (err) {}
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`, "_blank");
+      e.target.reset();
+    };
+  </script>
+
+  <script>
+    let modalImages = [];
+    let modalIndex = 0;
+
+    function toggleHeaderContactMenu() {
+      document.getElementById("headerContactMenu").classList.toggle("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.querySelector(".header-contact-wrap");
+      const menu = document.getElementById("headerContactMenu");
+      if (wrap && menu && !wrap.contains(e.target)) {
+        menu.classList.remove("open");
+      }
+    });
+
+    function renderModalSlider() {
+      const mainImg = document.getElementById("mImg");
+      const prevBtn = document.getElementById("mPrevBtn");
+      const nextBtn = document.getElementById("mNextBtn");
+      const counter = document.getElementById("mImgCounter");
+      const thumbs = document.getElementById("mThumbs");
+
+      if (!modalImages.length) return;
+      mainImg.src = modalImages[modalIndex];
+
+      const hasMany = modalImages.length > 1;
+      prevBtn.style.display = hasMany ? "block" : "none";
+      nextBtn.style.display = hasMany ? "block" : "none";
+      counter.style.display = hasMany ? "block" : "none";
+      counter.textContent = `${modalIndex + 1} / ${modalImages.length}`;
+
+      thumbs.innerHTML = hasMany ? modalImages.map((src, i) =>
+        `<img src="${src}" onclick="selectModalImage(${i})" style="width:58px;height:58px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i === modalIndex ? 'var(--accent-gold)' : 'transparent'};" alt="صورة ${i+1}">`
+      ).join("") : "";
+    }
+
+    function stepModalImage(delta) {
+      if (!modalImages.length) return;
+      modalIndex = (modalIndex + delta + modalImages.length) % modalImages.length;
+      renderModalSlider();
+    }
+
+    function selectModalImage(index) {
+      modalIndex = index;
+      renderModalSlider();
+    }
+
+    function openPhotoGallery(item, startIndex = 0) {
+      modalImages = Array.isArray(item.images) && item.images.length ? item.images : [item.image];
+      modalIndex = Math.max(0, Math.min(startIndex, modalImages.length - 1));
+      renderModalSlider();
+
+      document.getElementById("modalCardBox").classList.add("gallery-only");
+      document.getElementById("mDetailsBody").style.display = "none";
+      document.getElementById("propModal").classList.add("open");
+    }
+
+    function openDetails(item) {
+      const lang = document.documentElement.lang;
+      modalImages = Array.isArray(item.images) && item.images.length ? item.images : [item.image];
+      modalIndex = 0;
+      renderModalSlider();
+
+      document.getElementById("modalCardBox").classList.remove("gallery-only");
+      document.getElementById("mDetailsBody").style.display = "block";
+
+      const purposeEl = document.getElementById("mPurpose");
+      purposeEl.textContent = item.purpose || "";
+      purposeEl.style.display = item.purpose ? "inline-block" : "none";
+
+      document.getElementById("mType").textContent = item.type || "";
+      document.getElementById("mTitle").textContent = item.title || "";
+      document.getElementById("mLoc").textContent = item.location ? ("📍 " + item.location) : "";
+      document.getElementById("mArea").textContent = item.area ? ((lang === 'ar' ? "المساحة: " : "Area: ") + item.area) : "";
+      document.getElementById("mRooms").textContent = item.rooms > 0 ? ((lang === 'ar' ? "الغرف: " : "Rooms: ") + item.rooms) : "";
+      document.getElementById("mDesc").textContent = item.description || "";
+      document.getElementById("mPrice").textContent = window.formatRentPrice(item);
+      document.getElementById("mWaBtn").href = window.buildPropertyWaUrl(item);
+      document.getElementById("propModal").classList.add("open");
+    }
+
+    function closeModal() { document.getElementById("propModal").classList.remove("open"); }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("themeBtn").textContent = isDark ? "🌙" : "☀️";
+    }
+
+    const i18n = {
+      ar: {
+        brandName: "إنجاز", catSale: "بيع", catRent: "إيجار", catPlots: "محاضر",
+        btnListProp: "اعرض عقارك", btnBack: "رجوع", heroBadge: "إنجاز • ENJAZ REAL ESTATE",
+        heroTitle: "عقارك المناسب يبدأ من هنا",
+        heroDesc: "اكتشف أفضل الفرص العقارية للبيع والإيجار مع إنجاز — محاضر وعقارات مميزة بواجهة عصرية وسهلة.",
+        btnExplore: "استكشف الموقع ←", lblPurpose: "نوع العملية", optAll: "الكل (بيع وإيجار)",
+        lblType: "نوع العقار", optAllTypes: "الكل",
+        lblRegion: "المنطقة", phRegion: "ابحث باسم المنطقة...", btnSearch: "بحث الآن",
+        secCatTitle: "أقسام العقارات", secCatSub: "اضغط على أي كرت لتصفح بطاقات البيوت والعروض المتوفرة بداخله",
+        browseCardsCta: "تصفح البطاقات ←",
+        descSale: "عروض التملك والبيع المباشر", descRent: "خيارات إيجار شهرية ومميزة",
+        descPlots: "محاضر جاهزة للاستثمار والبناء",
+        secPropTitle: "العقارات المتاحة", secPropSub: "تصفح العروض المضافة من لوحة الإدارة", tabAll: "الكل",
+        loading: "جاري تحميل العقارات...", aboutTitle: "إنجاز.. رؤيتك لعقار أفضل",
+        aboutDesc: "منصة إنجاز العقارية لتسهيل عرض وطلب العقارات للبيع والإيجار، والمحاضر، بتجربة سريعة ومباشرة عبر واتساب.",
+        contactSub: "أدخل بياناتك وتفاصيل العقار وسيتم إرسالها مباشرة إلى واتساب إنجاز",
+        lblName: "الاسم الكامل", lblPhone: "رقم الهاتف", lblMsg: "تفاصيل العقار / المنطقة / السعر",
+        btnSendWa: "💬 إرسال عبر واتساب", navHome: "الرئيسية", btnWaInquire: "💬 تواصل واتساب",
+        appTitle: "تطبيق إنجاز", installBtn: "تثبيت"
+      },
+      en: {
+        brandName: "ENJAZ", catSale: "Sale", catRent: "Rent", catPlots: "Plots",
+        btnListProp: "List Property", btnBack: "Back", heroBadge: "ENJAZ REAL ESTATE",
+        heroTitle: "Your Ideal Property Starts Here",
+        heroDesc: "Explore sale, rent, and plots with Enjaz.",
+        btnExplore: "Explore Site →", lblPurpose: "Purpose", optAll: "All (Sale & Rent)",
+        lblType: "Property Type", optAllTypes: "All",
+        lblRegion: "Location", phRegion: "Search area...", btnSearch: "Search Now",
+        secCatTitle: "Property Sections", secCatSub: "Tap any card to browse available homes and listings inside",
+        browseCardsCta: "Browse Cards →",
+        descSale: "Direct purchase listings", descRent: "Monthly rental options",
+        descPlots: "Investment & building plots",
+        secPropTitle: "Available Listings", secPropSub: "Latest listings from Enjaz admin", tabAll: "All",
+        loading: "Loading listings...", aboutTitle: "Enjaz.. Your Vision for Real Estate",
+        aboutDesc: "Enjaz platform for sale, rent, and plots with direct WhatsApp contact.",
+        contactSub: "Enter property details to send directly via WhatsApp",
+        lblName: "Full Name", lblPhone: "Phone Number", lblMsg: "Property Details / Area / Price",
+        btnSendWa: "💬 Send via WhatsApp", navHome: "Home", btnWaInquire: "💬 WhatsApp",
+        appTitle: "Enjaz App", installBtn: "Install"
+      }
+    };
+
+    function toggleLang() {
+      const html = document.documentElement;
+      const next = html.lang === "ar" ? "en" : "ar";
+      html.lang = next;
+      html.dir = next === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = next === "ar" ? "EN" : "عربي";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[next][key]) el.textContent = i18n[next][key];
+      });
+    }
+
+    const manifestObj = {
+      name: "إنجاز | ENJAZ",
+      short_name: "إنجاز",
+      start_url: "./index.html",
+      display: "standalone",
+      background_color: "#0b111a",
+      theme_color: "#0b111a",
+      icons: [{ src: "logo.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }]
+    };
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: 'application/json' }));
+    document.head.appendChild(manifestLink);
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('pwaBanner').style.display = 'flex';
+    });
+
+    function handleAppInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt = null;
+        document.getElementById('pwaBanner').style.display = 'none';
+      } else {
+        alert("على آيفون: اضغط مشاركة (Share) ثم 'إضافة إلى الشاشة الرئيسية'.\nعلى أندرويد: اضغط القائمة (⋮) ثم 'تثبيت التطبيق'.");
+      }
+    }
+  </script>
+</body>
+</html>
