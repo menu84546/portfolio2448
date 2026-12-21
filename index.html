@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>إنجاز | ENJAZ Real Estate</title>
 
-  <meta name="theme-color" content="#0b1320" />
+  <!-- إعدادات تطبيق الويب (PWA) للآيفون والأندرويد -->
+  <meta name="theme-color" content="#0b111a" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="إنجاز | ENJAZ" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
+  <meta name="apple-mobile-web-app-title" content="إنجاز" />
+  <meta name="application-name" content="إنجاز" />
+  <link rel="apple-touch-icon" sizes="180x180" href="logo.jpg" />
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
 
+  <!-- ملف manifest.json مدمج مباشرة للأندرويد والآيفون -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"إنجاز | ENJAZ Real Estate","short_name":"إنجاز","description":"منصة إنجاز العقارية للبيع والإيجار والمحاضر","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0b111a","theme_color":"#0b111a","lang":"ar","dir":"rtl","icons":[{"src":"logo.jpg","sizes":"192x192","type":"image/jpeg","purpose":"any maskable"},{"src":"logo.jpg","sizes":"512x512","type":"image/jpeg","purpose":"any maskable"}]}' />
+
+  <!-- تسريع الاتصال بالمصادر الخارجية -->
+  <link rel="dns-prefetch" href="https://firestore.googleapis.com" />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
@@ -78,8 +87,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: rgba(11, 17, 26, 0.82);
+      gap: 10px;
+      background: rgba(11, 17, 26, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(212, 175, 55, 0.18);
@@ -95,27 +104,27 @@
     }
 
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       object-fit: cover;
       border: 2px solid var(--accent-gold);
     }
 
     .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-size: 1.2rem; font-weight: 800; color: var(--accent-gold); line-height: 1.1; }
-    .brand-sub { font-size: 0.66rem; letter-spacing: 2px; color: #d1d5db; text-transform: uppercase; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; color: var(--accent-gold); line-height: 1.1; }
+    .brand-sub { font-size: 0.64rem; letter-spacing: 2px; color: #d1d5db; text-transform: uppercase; }
 
     .nav-controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
       position: relative;
     }
 
     .icon-btn {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(212, 175, 55, 0.35);
       color: #fff;
       padding: 7px 11px;
@@ -123,15 +132,42 @@
       cursor: pointer;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       white-space: nowrap;
     }
 
     .icon-btn:hover { background: var(--accent-gold); color: #0b111a; }
+
+    /* أيقونة الموقع GPS المصغّرة والأنيقة */
+    .gps-icon-btn {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .gps-icon-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+    .gps-icon-btn:hover {
+      background: var(--accent-gold);
+      color: #0b111a;
+      transform: scale(1.06);
+    }
 
     .header-contact-wrap { position: relative; }
     .header-contact-menu {
@@ -179,7 +215,7 @@
       flex-direction: column;
       justify-content: flex-end;
       padding: 110px 6% 55px;
-      background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1920&q=85');
+      background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1600&q=80');
       background-size: cover;
       background-position: center;
       color: #ffffff;
@@ -197,7 +233,7 @@
       position: relative;
       z-index: 2;
       max-width: 780px;
-      animation: fadeUp 0.7s ease forwards;
+      animation: fadeUp 0.5s ease forwards;
     }
 
     .hero-badge {
@@ -431,7 +467,21 @@
     .prop-card { border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; content-visibility: auto; contain-intrinsic-size: 320px; }
     .prop-card:hover { transform: translateY(-5px); border-color: var(--accent-gold); }
 
-    .prop-img-wrap { position: relative; height: 205px; overflow: hidden; cursor: pointer; }
+    /* Skeleton Loader سريع للتحميل الأول */
+    .skeleton-card {
+      border-radius: 18px;
+      height: 310px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(212,175,55,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s infinite;
+      border: 1px solid var(--glass-border);
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .prop-img-wrap { position: relative; height: 205px; overflow: hidden; cursor: pointer; background: #0f1724; }
     .prop-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
     .prop-badges { position: absolute; top: 10px; right: 10px; left: 10px; display: flex; justify-content: space-between; gap: 4px; pointer-events: none; }
     .badge { padding: 4px 10px; border-radius: 8px; font-size: 0.73rem; font-weight: 800; backdrop-filter: blur(8px); }
@@ -520,7 +570,7 @@
 
     .pwa-banner { position: fixed; bottom: 16px; right: 16px; left: 16px; max-width: 460px; margin: 0 auto; z-index: 1500; border-radius: 16px; padding: 12px 16px; display: none; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--accent-gold); }
 
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
     .reveal { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 1024px) {
@@ -565,7 +615,19 @@
           <a href="tel:+963997595937" class="header-contact-link call">📞 اتصال (0997595937)</a>
         </div>
       </div>
-      <a href="https://www.google.com/maps/search/?api=1&query=33.5625,36.1975" target="_blank" rel="noopener" class="icon-btn">📍 الموقع GPS</a>
+
+      <!-- شعار الموقع GPS مصغّر وأنيق -->
+      <a href="https://www.google.com/maps/search/?api=1&query=33.5625,36.1975"
+         target="_blank"
+         rel="noopener"
+         class="gps-icon-btn"
+         title="موقع المكتب على الخريطة"
+         aria-label="موقع المكتب على الخريطة">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+      </a>
+
       <button class="icon-btn" onclick="toggleLang()" id="langBtn">EN</button>
       <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️</button>
     </div>
@@ -622,7 +684,7 @@
       <div class="categories-grid">
         <div class="cat-card" id="card-sale" onclick="openCategoryPage('purpose', 'بيع')">
           <span class="cat-count-badge" id="count-sale">0 بطاقة</span>
-          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="بيع">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=75" alt="بيع" loading="lazy">
           <div class="cat-overlay">
             <h3 data-i18n="catSale">بيع</h3>
             <span data-i18n="descSale">عروض التملك والبيع المباشر</span>
@@ -631,7 +693,7 @@
         </div>
         <div class="cat-card" id="card-rent" onclick="openCategoryPage('purpose', 'إيجار')">
           <span class="cat-count-badge" id="count-rent">0 بطاقة</span>
-          <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80" alt="إيجار">
+          <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=75" alt="إيجار" loading="lazy">
           <div class="cat-overlay">
             <h3 data-i18n="catRent">إيجار</h3>
             <span data-i18n="descRent">خيارات إيجار شهرية ومميزة</span>
@@ -640,7 +702,7 @@
         </div>
         <div class="cat-card" id="card-plots" onclick="openCategoryPage('type', 'محاضر')">
           <span class="cat-count-badge" id="count-plots">0 بطاقة</span>
-          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="محاضر">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=75" alt="محاضر" loading="lazy">
           <div class="cat-overlay">
             <h3 data-i18n="catPlots">محاضر</h3>
             <span data-i18n="descPlots">محاضر جاهزة للاستثمار والبناء</span>
@@ -671,7 +733,11 @@
       </div>
 
       <div class="properties-grid" id="propertiesGrid">
-        <p style="text-align:center; grid-column:1/-1; color:var(--text-muted); padding:25px 0;" data-i18n="loading">جاري تحميل العقارات...</p>
+        <!-- Skeleton Loader سريع ريثما تجهز البيانات -->
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
       </div>
     </section>
 
@@ -738,7 +804,7 @@
         <a href="#properties" onclick="openCategoryPage('purpose', 'بيع')" data-i18n="catSale">بيع</a>
         <a href="#properties" onclick="openCategoryPage('purpose', 'إيجار')" data-i18n="catRent">إيجار</a>
         <a href="#properties" onclick="openCategoryPage('type', 'محاضر')" data-i18n="catPlots">محاضر</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=33.5625,36.1975" target="_blank" rel="noopener">الموقع GPS</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=33.5625,36.1975" target="_blank" rel="noopener">الموقع</a>
         <a href="#contact" data-i18n="btnListProp">اعرض عقارك</a>
       </div>
     </div>
@@ -775,6 +841,7 @@
     </div>
   </div>
 
+  <!-- شريط تثبيت التطبيق للأندرويد والآيفون -->
   <div class="pwa-banner glass" id="pwaBanner">
     <div style="display:flex; align-items:center; gap:10px;">
       <img src="logo.jpg" style="width:38px; height:38px; border-radius:10px;" onerror="this.style.display='none'">
@@ -785,17 +852,17 @@
     </div>
     <div style="display:flex; gap:6px;">
       <button class="btn-primary" style="padding:7px 13px; font-size:0.8rem;" onclick="handleAppInstall()" data-i18n="installBtn">تثبيت</button>
-      <button class="icon-btn" onclick="document.getElementById('pwaBanner').style.display='none'">✕</button>
+      <button class="icon-btn" onclick="dismissPwaBanner()">✕</button>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, getDocs, onSnapshot, addDoc, doc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, onSnapshot, addDoc, doc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const WHATSAPP_NUMBER = "963997595937";
     const PHONE_NUMBER = "+963997595937";
-    const CACHE_KEY = "enjaz_props_cache_v1";
+    const CACHE_KEY = "enjaz_props_cache_v2";
 
     const firebaseConfig = {
       apiKey: "AIzaSyDM0KXknr6kWS9SnCByXiL_o_7yraIbyDs",
@@ -841,22 +908,27 @@
 
     function normalizeSnapshotDocs(docs) {
       const items = [];
-      docs.forEach((docSnap) => {
+      for (let i = 0; i < docs.length; i++) {
+        const docSnap = docs[i];
         const data = typeof docSnap.data === "function" ? docSnap.data() : docSnap;
-        if (!data || data.type === "ورشات" || data.isWorkshop) return;
+        if (!data || data.type === "ورشات" || data.isWorkshop) continue;
         const imgs = Array.isArray(data.images) && data.images.length
           ? data.images
-          : (data.image ? [data.image] : ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80']);
+          : (data.image ? [data.image] : ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=75']);
         items.push({ id: docSnap.id || data.id, ...data, images: imgs, image: imgs[0] });
-      });
+      }
       return items;
     }
 
     function updateCategoryCardCounts() {
       const lang = document.documentElement.lang;
-      const saleCount = allProperties.filter(p => p.purpose === "بيع").length;
-      const rentCount = allProperties.filter(p => p.purpose === "إيجار").length;
-      const plotsCount = allProperties.filter(p => p.type === "محاضر").length;
+      let saleCount = 0, rentCount = 0, plotsCount = 0;
+      for (let i = 0; i < allProperties.length; i++) {
+        const p = allProperties[i];
+        if (p.purpose === "بيع") saleCount++;
+        if (p.purpose === "إيجار") rentCount++;
+        if (p.type === "محاضر") plotsCount++;
+      }
 
       const formatCount = (n) => (lang === 'en' ? `${n} Listings` : `${n} بطاقة متاحة`);
       document.getElementById("count-sale").textContent = formatCount(saleCount);
@@ -932,6 +1004,7 @@
       }
     }
 
+    // 1) العرض الفوري من الكاش بدون أي انتظار
     try {
       const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
       if (Array.isArray(cached) && cached.length) {
@@ -942,12 +1015,8 @@
       }
     } catch (e) {}
 
+    // 2) تحديث حي ومباشر من Firestore (بدون طلب getDocs مكرر يبطّئ الصفحة)
     const propsCol = collection(db, "properties");
-
-    getDocs(propsCol).then((snap) => {
-      applyPropertiesUpdate(normalizeSnapshotDocs(snap.docs));
-    }).catch(() => {});
-
     onSnapshot(propsCol, (snapshot) => {
       applyPropertiesUpdate(normalizeSnapshotDocs(snapshot.docs));
     }, () => {
@@ -1147,34 +1216,38 @@
       });
     }
 
-    const manifestObj = {
-      name: "إنجاز | ENJAZ",
-      short_name: "إنجاز",
-      start_url: "./index.html",
-      display: "standalone",
-      background_color: "#0b111a",
-      theme_color: "#0b111a",
-      icons: [{ src: "logo.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }]
-    };
-    const manifestLink = document.createElement('link');
-    manifestLink.rel = 'manifest';
-    manifestLink.href = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: 'application/json' }));
-    document.head.appendChild(manifestLink);
+    // إدارة تثبيت التطبيق للأندرويد والآيفون
+    let deferredPrompt = null;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
 
-    let deferredPrompt;
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById('pwaBanner').style.display = 'flex';
+      if (!isStandalone && !sessionStorage.getItem('pwa_dismissed')) {
+        document.getElementById('pwaBanner').style.display = 'flex';
+      }
     });
+
+    if (isIos && !isStandalone && !sessionStorage.getItem('pwa_dismissed')) {
+      document.getElementById('pwaHint').textContent = "اضغط مشاركة (Share) ← إضافة إلى الشاشة الرئيسية";
+      document.getElementById('pwaBanner').style.display = 'flex';
+    }
+
+    function dismissPwaBanner() {
+      sessionStorage.setItem('pwa_dismissed', 'true');
+      document.getElementById('pwaBanner').style.display = 'none';
+    }
 
     function handleAppInstall() {
       if (deferredPrompt) {
         deferredPrompt.prompt();
         deferredPrompt = null;
         document.getElementById('pwaBanner').style.display = 'none';
+      } else if (isIos) {
+        alert("لتثبيت التطبيق على آيفون:\n1. اضغط أيقونة المشاركة (Share) أسفل الشاشة.\n2. اختر 'إضافة إلى الشاشة الرئيسية' (Add to Home Screen).");
       } else {
-        alert("على آيفون: اضغط مشاركة (Share) ثم 'إضافة إلى الشاشة الرئيسية'.\nعلى أندرويد: اضغط القائمة (⋮) ثم 'تثبيت التطبيق'.");
+        alert("لتثبيت التطبيق على أندرويد:\nاضغط القائمة (⋮) في المتصفح ثم 'تثبيت التطبيق' (Install App).");
       }
     }
   </script>
